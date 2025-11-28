@@ -927,3 +927,104 @@
   box-shadow: 0 12px 28px rgba(227,208,67,0.35);
 }
 
+/* ==========================================
+   DONACIÓN Y HERRAMIENTAS ESPECIALES
+   ========================================== */
+
+.donation-box {
+  background: linear-gradient(135deg, rgba(227,208,67,0.12) 0%, rgba(227,208,67,0.04) 100%) !important;
+  border: 2px solid rgba(227,208,67,0.3) !important;
+  border-radius: 14px !important;
+  padding: 32px !important;
+  box-shadow: 0 12px 40px rgba(227,208,67,0.15), inset 0 1px 0 rgba(255,255,255,0.1) !important;
+  backdrop-filter: blur(10px) !important;
+  margin-top: 40px !important;
+  animation: donationGlow 4s ease-in-out infinite;
+}
+
+.donation-box img {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 8px 20px rgba(227,208,67,0.25));
+}
+
+.donation-box img:hover {
+  transform: scale(1.08) rotate(2deg);
+  filter: drop-shadow(0 12px 28px rgba(227,208,67,0.35));
+}
+
+.donation-box h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.3em;
+  color: #e3d043;
+  margin: 0 0 12px 0;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.donation-box p {
+  color: #ffffff;
+  line-height: 1.7;
+  font-weight: 500;
+  margin: 0 0 16px 0;
+}
+
+.donation-box strong {
+  color: #e3d043;
+  font-weight: 800;
+}
+
+.donation-box button {
+  background: linear-gradient(90deg, #e3d043, #d9c037);
+  color: #000;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9em;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(227,208,67,0.25);
+}
+
+.donation-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(227,208,67,0.35);
+  filter: brightness(1.1);
+}
+
+.donation-box button:active {
+  transform: translateY(0);
+}
+
+.donation-box #btc-address {
+  background: rgba(0,0,0,0.3);
+  color: #e3d043;
+  font-family: monospace;
+  font-size: 0.9em;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 6px;
+  word-break: break-all;
+}
+
+.donation-box #copy-feedback {
+  color: #e3d043;
+  font-weight: 700;
+  font-size: 0.95em;
+  margin-top: 12px;
+  animation: fadeInUp 400ms ease;
+}
+
+@keyframes donationGlow {
+  0%, 100% { box-shadow: 0 12px 40px rgba(227,208,67,0.15), inset 0 1px 0 rgba(255,255,255,0.1); }
+  50% { box-shadow: 0 16px 50px rgba(227,208,67,0.25), inset 0 1px 0 rgba(255,255,255,0.15); }
+}
+
+@media (max-width: 768px) {
+  .donation-box {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
+

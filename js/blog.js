@@ -1167,22 +1167,23 @@ const blogPosts = {
         <strong>Regalo Pacozom:</strong> Prueba una herramienta por semana durante 5 semanas. Anota resultados y elige la que más te ayude a escalar.
       </div>
 
-      <!-- Bloque de donación: QR + copiar dirección (usa images/donacion bitcoin.png en esta instalación) -->
-      <div class="donation-box" style="margin-top: 28px; padding: 18px; border-radius: 8px; background: rgba(0,0,0,0.12); display: grid; grid-template-columns: 1fr 140px; gap: 14px; align-items: center;">
+      <!-- Bloque de donación: QR + copiar dirección mejorado -->
+      <div class="donation-box" style="margin-top: 40px; padding: 28px; border-radius: 12px; background: linear-gradient(135deg, rgba(227,208,67,0.08) 0%, rgba(227,208,67,0.03) 100%); border: 2px solid rgba(227,208,67,0.25); display: grid; grid-template-columns: 1fr 160px; gap: 24px; align-items: center;">
         <div>
-          <h3 style="margin:0 0 6px 0;">Apoya este proyecto</h3>
-          <p style="margin:0 0 8px 0; color: rgba(255,255,255,0.85);">Gracias a tu apoyo este proyecto sigue vivo. Si valoras este contenido, considera hacer una donación: tu gesto cubre el hosting y las herramientas, y me ayuda a compartir más recursos gratuitos.</p>
-          <div style="display:flex; gap:10px; align-items:center; margin-top:10px;">
-            <p id="btc-address" style="margin:0; font-family: monospace; color: #e3d043;">bc1q3d0l0elp0g2s2wxeteq4xaxpkxnqrca4u2jr60</p>
-            <div style="display:inline-flex; gap:8px; align-items:center;">
-              <button id="copy-btc-btn" type="button" class="btn" style="background:#e3d043; color:#000; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">Copiar dirección</button>
-              <a href="https://es.wallapop.com/user/franciscov-445021808" target="_blank" rel="noopener noreferrer" id="donation-link-in-modal" style="background:#e3d043; color:#000; padding:8px 12px; border-radius:6px; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; gap:8px;">Donación Comprando</a>
+          <h3 style="margin:0 0 12px 0; font-size:1.3em; color:#e3d043; font-weight:800;">🎁 Apoya este proyecto</h3>
+          <p style="margin:0 0 16px 0; color: #ffffff; line-height:1.7; font-weight:500;">Gracias a tu apoyo este proyecto sigue vivo. Si valoras este contenido, considera hacer una donación: tu gesto cubre el hosting y las herramientas, y me ayuda a compartir más recursos gratuitos. <strong>¡Mereces lo mejor!</strong></p>
+          <div style="display:flex; flex-direction:column; gap:12px; margin-top:16px;">
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <p id="btc-address" style="margin:0; font-family: monospace; color: #e3d043; font-size:0.9em; font-weight:700; background:rgba(0,0,0,0.3); padding:8px 12px; border-radius:6px; word-break:break-all;">bc1q3d0l0elp0g2s2wxeteq4xaxpkxnqrca4u2jr60</p>
+              <button id="copy-btc-btn" type="button" style="background:linear-gradient(90deg, #e3d043, #d9c037); color:#000; border:none; padding:10px 16px; border-radius:8px; cursor:pointer; font-weight:700; font-size:0.9em; transition:all 0.3s ease; white-space:nowrap;">📋 Copiar</button>
             </div>
+            <a href="https://es.wallapop.com/user/franciscov-445021808" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(90deg, #e3d043, #d9c037); color:#000; padding:12px 18px; border-radius:8px; text-decoration:none; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:all 0.3s ease; box-shadow: 0 8px 20px rgba(227,208,67,0.25);">💳 Donar Comprando</a>
           </div>
-          <div id="copy-feedback" style="display:none; margin-top:8px; color:#e3d043;">Dirección copiada al portapapeles.</div>
+          <div id="copy-feedback" style="display:none; margin-top:12px; color:#e3d043; font-weight:700; font-size:0.95em;">✅ Dirección copiada al portapapeles.</div>
         </div>
-        <div style="text-align:center;">
-          <img id="donation-qr-img" src="images/donacion bitcoin.png" alt="QR para donar" style="width:120px; height:120px; object-fit:contain; border-radius:6px; background:#fff; padding:6px; cursor:zoom-in;" loading="lazy">
+        <div style="text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+          <img id="donation-qr-img" src="images/donacion-bitcoin.png" alt="QR código para donar en Bitcoin" style="width:140px; height:140px; object-fit:contain; border-radius:8px; background:#ffffff; padding:8px; cursor:zoom-in; box-shadow: 0 8px 24px rgba(227,208,67,0.2); transition:all 0.3s ease;" loading="lazy" onerror="this.src=''; this.style.display='none';">
+          <p style="margin:8px 0 0 0; font-size:0.85em; color:rgba(255,255,255,0.7);">Bitcoin QR</p>
         </div>
       </div>
 
@@ -1852,57 +1853,77 @@ function openBlogPost(postId) {
   const container = document.getElementById('blog-post-container');
 
   container.innerHTML = post.content;
-    // --- Lightbox para imagen de donación (click para ampliar) ---
-    const donationImg = container.querySelector('#donation-qr-img');
-    if (donationImg) {
-      donationImg.addEventListener('click', function () {
-        // Si ya existe, no crear otro
-        if (document.getElementById('image-lightbox')) return;
-        const overlay = document.createElement('div');
-        overlay.id = 'image-lightbox';
-        overlay.style.position = 'fixed';
-        overlay.style.inset = '0';
-        overlay.style.background = 'rgba(0,0,0,0.85)';
-        overlay.style.display = 'flex';
-        overlay.style.alignItems = 'center';
-        overlay.style.justifyContent = 'center';
-        overlay.style.zIndex = '99999';
-        overlay.style.cursor = 'zoom-out';
+  
+  // --- Lightbox para imagen de donación (click para ampliar) ---
+  const donationImg = container.querySelector('#donation-qr-img');
+  if (donationImg) {
+    donationImg.addEventListener('click', function () {
+      // Si ya existe, no crear otro
+      if (document.getElementById('image-lightbox')) return;
+      const overlay = document.createElement('div');
+      overlay.id = 'image-lightbox';
+      overlay.style.position = 'fixed';
+      overlay.style.inset = '0';
+      overlay.style.background = 'rgba(0,0,0,0.95)';
+      overlay.style.display = 'flex';
+      overlay.style.alignItems = 'center';
+      overlay.style.justifyContent = 'center';
+      overlay.style.zIndex = '99999';
+      overlay.style.cursor = 'zoom-out';
+      overlay.style.backdropFilter = 'blur(8px)';
 
-        const img = document.createElement('img');
-        img.src = this.src;
-        img.alt = this.alt || 'Imagen ampliada';
-        img.style.maxWidth = '90%';
-        img.style.maxHeight = '90%';
-        img.style.boxShadow = '0 8px 30px rgba(0,0,0,0.6)';
-        img.style.borderRadius = '8px';
+      const img = document.createElement('img');
+      img.src = this.src;
+      img.alt = this.alt || 'Imagen ampliada';
+      img.style.maxWidth = '85%';
+      img.style.maxHeight = '85%';
+      img.style.boxShadow = '0 20px 60px rgba(0,0,0,0.8)';
+      img.style.borderRadius = '12px';
+      img.style.border = '3px solid #e3d043';
 
-        overlay.appendChild(img);
-        overlay.addEventListener('click', function () { overlay.remove(); });
-        document.body.appendChild(overlay);
-      });
-    }
+      overlay.appendChild(img);
+      overlay.addEventListener('click', function () { overlay.remove(); });
+      document.body.appendChild(overlay);
+    });
+  }
+  
   // Si el post incluye el bloque de donación, enlazamos el botón de copiar
   const copyBtnInModal = container.querySelector('#copy-btc-btn');
   const btcAddressInModal = container.querySelector('#btc-address');
   const copyFeedbackInModal = container.querySelector('#copy-feedback');
+  
   if (copyBtnInModal && btcAddressInModal) {
-    copyBtnInModal.addEventListener('click', function() {
+    copyBtnInModal.addEventListener('click', function(e) {
+      e.preventDefault();
       const txt = btcAddressInModal.textContent.trim();
+      
       if (!navigator.clipboard) {
+        // Fallback para navegadores antiguos
         const ta = document.createElement('textarea');
         ta.value = txt;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); } catch(e) {}
+        try { 
+          document.execCommand('copy'); 
+        } catch(err) {
+          console.error('Error al copiar:', err);
+        }
         document.body.removeChild(ta);
       } else {
-        navigator.clipboard.writeText(txt).catch(()=>{});
-      }
-      if (copyFeedbackInModal) {
-        copyFeedbackInModal.style.display = 'block';
-        copyFeedbackInModal.textContent = 'Dirección copiada al portapapeles.';
-        setTimeout(()=>{ copyFeedbackInModal.style.display = 'none'; }, 3000);
+        navigator.clipboard.writeText(txt).then(() => {
+          // Éxito
+          if (copyFeedbackInModal) {
+            copyFeedbackInModal.style.display = 'block';
+            copyFeedbackInModal.textContent = '✅ Dirección copiada al portapapeles.';
+            setTimeout(() => { 
+              copyFeedbackInModal.style.display = 'none'; 
+            }, 3000);
+          }
+        }).catch(err => {
+          console.error('Error al copiar al portapapeles:', err);
+        });
       }
     });
   }
@@ -1944,7 +1965,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   });
 
-  // Copiar dirección de donación BTC
+  // Copiar dirección de donación BTC (versión inicial)
   const copyBtn = document.getElementById('copy-btc-btn');
   const btcAddressEl = document.getElementById('btc-address');
   const copyFeedback = document.getElementById('copy-feedback');
@@ -1964,7 +1985,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
       if (copyFeedback) {
         copyFeedback.style.display = 'block';
-        copyFeedback.textContent = 'Dirección copiada al portapapeles.';
+        copyFeedback.textContent = '✅ Dirección copiada al portapapeles.';
         setTimeout(()=>{ copyFeedback.style.display = 'none'; }, 3000);
       }
     });

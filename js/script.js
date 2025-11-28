@@ -74,6 +74,49 @@ document.addEventListener('DOMContentLoaded', function () {
     },
   });
 
+  // Inicialización de Swiper para el carrusel de mentoría
+  var mentoriaSwiper = new Swiper('.mentoria-swiper-container', {
+    effect: 'slide',
+    loop: true,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: '.mentoria-next',
+      prevEl: '.mentoria-prev',
+    },
+    pagination: {
+      el: '.mentoria-pagination',
+      clickable: true,
+      bulletActiveClass: 'swiper-pagination-bullet-active',
+    },
+    keyboard: {
+      enabled: true,
+      onlyInViewport: true,
+    },
+    a11y: {
+      enabled: true,
+      prevSlideMessage: 'Servicio anterior',
+      nextSlideMessage: 'Siguiente servicio',
+      paginationBulletMessage: 'Ir al servicio {{index}}',
+    },
+    slidesPerView: 1,
+    spaceBetween: 12,
+    autoHeight: true,
+  });
+
+  // Pausar carrusel de mentoría al pasar el ratón y reanudar al salir
+  var mentoriaContainer = document.querySelector('.mentoria-swiper-container');
+  if(mentoriaContainer){
+    mentoriaContainer.addEventListener('mouseenter', function(){
+      mentoriaSwiper.autoplay.stop();
+    });
+    mentoriaContainer.addEventListener('mouseleave', function(){
+      mentoriaSwiper.autoplay.start();
+    });
+  }
+
   // Modal consulta rápida / WhatsApp
   var openBtn = document.getElementById('open-consulta');
   var modal = document.getElementById('consulta-modal');
@@ -106,6 +149,20 @@ document.addEventListener('DOMContentLoaded', function () {
   // Abrir modal desde otros CTAs (sección About) - También abre Modal
   var openBtn2 = document.getElementById('open-consulta-2');
   if(openBtn2) openBtn2.addEventListener('click', function(e){ 
+    e.preventDefault();
+    showModal();
+  });
+  
+  // Abrir modal desde CTA final (antes del footer)
+  var openBtnFinal = document.getElementById('open-consulta-final');
+  if(openBtnFinal) openBtnFinal.addEventListener('click', function(e){ 
+    e.preventDefault();
+    showModal();
+  });
+  
+  // Abrir modal desde CTA de mentoría
+  var openMentoriaBtn = document.getElementById('open-mentoria-consulta');
+  if(openMentoriaBtn) openMentoriaBtn.addEventListener('click', function(e){ 
     e.preventDefault();
     showModal();
   });
